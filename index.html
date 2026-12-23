@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYCR77 Signal Card</title>
+<style>
+  :root {
+    --neon: #00ff66;
+    --neon-dim: rgba(0, 255, 102, 0.25);
+    --accent: #00ff66;
+    --accent-dim: rgba(0, 255, 102, 0.25);
+  }
+  body.sell {
+    --accent: #ff3b3b;
+    --accent-dim: rgba(255, 59, 59, 0.3);
+  }
+  * { box-sizing: border-box; font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; }
+  body {
+    background: #000;
+    color: #fff;
+    margin: 0;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  .controls {
+    width: 100%;
+    max-width: 420px;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 12px;
+  }
+  textarea {
+    width: 100%;
+    height: 130px;
+    background: #000;
+    color: var(--neon);
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    direction: ltr;
+    resize: vertical;
+  }
+  .btn {
+    width: 100%;
+    padding: 11px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: var(--neon);
+    color: #000;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--neon);
+    border: 2px dashed var(--neon);
+  }
+
+  /* ======== کارت ======== */
+  #card {
+    width: 100%;
+    max-width: 400px;
+    min-height: 450px;
+    background: radial-gradient(circle at 50% 15%, #122014 0%, #050505 65%);
+    border: 2px solid var(--neon);
+    border-radius: 28px;
+    padding: 18px 14px 16px;
+    position: relative;
+    box-shadow: 0 0 45px var(--neon-dim), inset 0 0 30px rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: all 0.35s ease;
+  }
+  #card::before {
+    content: "";
+    position: absolute;
+    top: -35%;
+    width: 80%;
+    height: 45%;
+    background: var(--neon);
+    filter: blur(80px);
+    opacity: 0.28;
+  }
+  .logo-glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--neon) 0%, transparent 70%);
+    opacity: 0.22;
+    filter: blur(22px);
+    top: 15px;
+    z-index: 0;
+  }
+  .logo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 2;
+    width: 100%;
+    padding-top: 4px;
+  }
+  .side-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.3;
+    text-shadow: 0 0 8px var(--accent);
+    direction: ltr;
+    letter-spacing: 0.5px;
+    transition: color 0.35s ease;
+  }
+  .side-text span {
+    display: block;
+    padding: 2px 6px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--accent-dim);
+    border-radius: 8px;
+    margin: 2px 0;
+  }
+  .logo-wrap {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    border: 3px solid var(--neon);
+    box-shadow: 0 0 28px var(--neon), inset 0 0 20px var(--neon-dim);
+    overflow: hidden;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .logo-placeholder {
+    color: var(--neon);
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+  .brand-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    text-shadow: 0 0 8px var(--accent);
+    background: rgba(0,0,0,0.6);
+    padding: 3px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--accent-dim);
+    direction: ltr;
+    margin-top: 4px;
+    transition: color 0.35s ease;
+  }
+  .symbol-box {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 2px 0;
+    z-index: 2;
+    position: relative;
+  }
+  .symbol-box .line {
+    flex: 1;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    transition: background 0.35s ease;
+  }
+  .symbol-box .title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    padding: 0 6px;
+    text-shadow: 0 0 12px var(--neon);
+    direction: ltr;
+  }
+  .symbol-box .title .side {
+    color: var(--accent);
+    transition: color 0.35s ease;
+  }
+  .main-panel {
+    width: 100%;
+    background: rgba(10, 14, 10, 0.85);
+    border: 2px solid var(--neon);
+    border-radius: 18px;
+    box-shadow: 0 0 25px var(--neon-dim), inset 0 0 20px rgba(0,0,0,0.9);
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+    justify-content: center;
+  }
+  .upper-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .divider-v {
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--neon), transparent);
+    opacity: 0.5;
+  }
+  .info-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .info-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    direction: rtl;
+  }
+  .info-text .label {
+    font-size: 10px;
+    color: #ddd;
+    font-weight: 600;
+  }
+  .info-text .value {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--neon);
+    direction: ltr;
+    letter-spacing: 0.5px;
+  }
+  .info-text .value.sl { color: #ff4d4d; }
+  .icon-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--neon);
+    box-shadow: 0 0 10px var(--neon-dim);
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .icon-circle.red { border-color: #ff3b3b; box-shadow: 0 0 8px rgba(255,59,59,0.4); }
+  .icon-circle.gold { border-color: #ffb300; box-shadow: 0 0 8px rgba(255,179,0,0.4); }
+  .icon-circle.purple { border-color: #a855f7; box-shadow: 0 0 8px rgba(168,85,247,0.4); }
+  .divider-h {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--neon), transparent);
+    opacity: 0.4;
+  }
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding-top: 2px;
+  }
+  .mini-stat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: left;
+  }
+  .mini-stat .icon-circle {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .mini-stat .meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mini-stat .label { font-size: 9px; color: #ccc; }
+  .mini-stat .value { font-size: 11px; font-weight: 900; color: var(--neon); direction: ltr; }
+  .mini-stat .value.gold { color: #ffb300; }
+  .mini-stat .value.purple { color: #c084fc; }
+
+  body.preview-mode .controls { display: none; }
+  body.preview-mode { justify-content: center; min-height: 100vh; padding: 10px; }
+  body.preview-mode #card { max-width: 95vw; }
+
+  #backBtn {
+    display: none;
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 999;
+    background: var(--neon);
+    color: #000;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 18px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--neon);
+  }
+  body.preview-mode #backBtn { display: block; }
+</style>
+</head>
+<body>
+
+<button id="backBtn" onclick="togglePreview()">⬅️ بازگشت</button>
+
+<div class="controls">
+  <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="loadLogo(event)">
+  <button class="btn btn-outline" onclick="document.getElementById('logoInput').click()">📷 انتخاب عکس لوگو</button>
+
+  <label style="display:block; margin:8px 0 4px; font-size:12px; color:#aaa;">متن سیگنال:</label>
+  <textarea id="signalInput" oninput="renderCard()">#JCTUSDT - LONG
+نقطه ورود: 0.0057
+حد ضرر: 0.0056
+تارگت 1: 0.0058
+تارگت 2: 0.0059
+تارگت 3: 0.0060
+سطح ریسک: کم
+RSI: 19.5
+اهرم: x20</textarea>
+
+  <button class="btn" onclick="renderCard()">🔄 بروزرسانی کارت</button>
+  <button class="btn" style="background:#222;color:#fff" onclick="togglePreview()">📸 پیش‌نمایش / اسکرین‌شات</button>
+</div>
+
+<div id="card">
+  <div class="logo-glow"></div>
+
+  <div class="logo-section">
+    <div class="side-text">
+      <span>VIP</span>
+      <span>PRO</span>
+      <span>TRADER</span>
+    </div>
+    <div class="logo-wrap" id="logoPreview">
+      <span class="logo-placeholder">MYCR77</span>
+    </div>
+    <div class="side-text">
+      <span>HIGH</span>
+      <span>WIN</span>
+      <span>RATE</span>
+    </div>
+  </div>
+
+  <div class="brand-tag">MYCR77 SIGNALS • CRYPTO ALERTS</div>
+
+  <div class="symbol-box">
+    <div class="line"></div>
+    <div class="title" id="titleBox">#JCTUSDT - <span class="side">LONG</span></div>
+    <div class="line"></div>
+  </div>
+
+  <div class="main-panel">
+    <div class="upper-grid">
+      <div class="col">
+        <div class="info-item">
+          <div class="icon-circle" id="dirIcon">⬆️</div>
+          <div class="info-text">
+            <span class="label">نقطه ورود:</span>
+            <span class="value" id="entryVal">0.0057</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="icon-circle red">🛡️</div>
+          <div class="info-text">
+            <span class="label">حد ضرر:</span>
+            <span class="value sl" id="slVal">0.0056</span>
+          </div>
+        </div>
+      </div>
+      <div class="divider-v"></div>
+      <div class="col" id="targetsCol"></div>
+    </div>
+    <div class="divider-h"></div>
+    <div class="bottom-grid">
+      <div class="mini-stat">
+        <div class="icon-circle">💡</div>
+        <div class="meta">
+          <span class="label">سطح ریسک:</span>
+          <span class="value" id="riskVal">کم</span>
+        </div>
+      </div>
+      <div class="mini-stat">
+        <div class="icon-circle purple">📊</div>
+        <div class="meta">
+          <span class="label">RSI:</span>
+          <span class="value purple" id="rsiVal">19.5</span>
+        </div>
+      </div>
+      <div class="mini-stat">
+        <div class="icon-circle gold">⚖️</div>
+        <div class="meta">
+          <span class="label">اهرم:</span>
+          <span class="value gold" id="levVal">x20</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const input = document.getElementById('signalInput');
+
+function renderCard() {
+  const lines = input.value.split('\n').map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return;
+
+  const header = lines[0].toUpperCase();
+  const isSell = /SHORT|SELL|فروش/i.test(header);
+  document.body.classList.toggle('sell', isSell);
+
+  const side = isSell ? 'SHORT' : 'LONG';
+  const symbol = header.split(/[\s-]+/)[0];
+  document.getElementById('titleBox').innerHTML = `${symbol} - <span class="side">${side}</span>`;
+
+  // تغییر آیکون جهت
+  const dirIcon = document.getElementById('dirIcon');
+  if (dirIcon) dirIcon.innerText = isSell ? '⬇️' : '⬆️';
+
+  let entry = '-', sl = '-', risk = '-', rsi = '-', lev = '-';
+  let targets = [];
+
+  lines.slice(1).forEach(line => {
+    const parts = line.split(':');
+    if (parts.length < 2) return;
+    const key = parts[0].trim().toLowerCase();
+    const val = parts[1].trim();
+    if (key.includes('ورود') || key.includes('entry')) entry = val;
+    else if (key.includes('ضرر') || key.includes('stop') || key.includes('sl')) sl = val;
+    else if (key.includes('تارگت') || key.includes('target')) targets.push(val);
+    else if (key.includes('ریسک') || key.includes('risk')) risk = val;
+    else if (key.includes('rsi')) rsi = val;
+    else if (key.includes('اهرم') || key.includes('lever')) lev = val;
+  });
+
+  document.getElementById('entryVal').innerText = entry;
+  document.getElementById('slVal').innerText = sl;
+  document.getElementById('riskVal').innerText = risk;
+  document.getElementById('rsiVal').innerText = rsi;
+  document.getElementById('levVal').innerText = lev;
+
+  const targetsCol = document.getElementById('targetsCol');
+  targetsCol.innerHTML = '';
+  targets.slice(0, 3).forEach((val, i) => {
+    targetsCol.innerHTML += `
+      <div class="info-item">
+        <div class="info-text">
+          <span class="label">تارگت ${i+1}:</span>
+          <span class="value">${val}</span>
+        </div>
+        <div class="icon-circle">🎯</div>
+      </div>`;
+  });
+
+  localStorage.setItem('lastSignalPro', input.value);
+}
+
+function loadLogo(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('logoPreview').innerHTML = `<img src="${ev.target.result}">`;
+    localStorage.setItem('logoPro', ev.target.result);
+  };
+  reader.readAsDataURL(file);
+}
+
+function togglePreview() {
+  document.body.classList.toggle('preview-mode');
+}
+
+window.onload = () => {
+  const saved = localStorage.getItem('lastSignalPro');
+  if (saved) input.value = saved;
+  const savedLogo = localStorage.getItem('logoPro');
+  if (savedLogo) document.getElementById('logoPreview').innerHTML = `<img src="${savedLogo}">`;
+  renderCard();
+};
+</script>
+</body>
+</html>
