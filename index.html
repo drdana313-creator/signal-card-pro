@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MYCR77 Signal Card</title>
+<title>MYCR77 Signal Studio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%2300ff66' stroke-width='3'/%3E%3Ctext x='32' y='40' font-size='18' font-family='Arial' font-weight='bold' fill='%2300ff66' text-anchor='middle'%3EM77%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --neon: #00ff66;
@@ -17,51 +18,107 @@
   }
   * { box-sizing: border-box; font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; }
   body {
-    background: #000;
+    background: radial-gradient(circle at 50% 0%, #0b1a0f 0%, #000 60%);
     color: #fff;
     margin: 0;
-    padding: 15px;
+    padding: 0 0 30px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px;
+    gap: 16px;
+    min-height: 100vh;
   }
+
+  /* هدر */
+  .app-header {
+    width: 100%;
+    padding: 18px 16px 14px;
+    background: linear-gradient(180deg, rgba(0,255,102,0.12) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(0,255,102,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .app-title {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--neon);
+    text-shadow: 0 0 12px var(--neon);
+    direction: ltr;
+  }
+  .app-subtitle {
+    font-size: 11px;
+    color: #9f9;
+    opacity: 0.8;
+    letter-spacing: 2px;
+    direction: ltr;
+  }
+
+  /* کنترل‌ها */
   .controls {
     width: 100%;
     max-width: 420px;
-    background: #111;
-    border: 1px solid #2a2a2a;
-    border-radius: 16px;
-    padding: 12px;
+    background: rgba(17,17,17,0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0,255,102,0.25);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 0 25px rgba(0,255,102,0.1);
+  }
+  .field-label {
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 12px;
+    color: #aaa;
   }
   textarea {
     width: 100%;
     height: 130px;
     background: #000;
     color: var(--neon);
-    border: 1px solid #2a2a2a;
-    border-radius: 10px;
+    border: 1px solid rgba(0,255,102,0.3);
+    border-radius: 12px;
     padding: 10px;
     font-size: 13px;
     direction: ltr;
     resize: vertical;
+    outline: none;
+    transition: border 0.25s, box-shadow 0.25s;
+  }
+  textarea:focus {
+    border-color: var(--neon);
+    box-shadow: 0 0 12px var(--neon-dim);
   }
   .btn {
     width: 100%;
-    padding: 11px;
-    margin-top: 8px;
+    padding: 12px;
+    margin-top: 10px;
     border: none;
-    border-radius: 10px;
-    background: var(--neon);
-    color: #000;
-    font-weight: 800;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00ff66, #00cc55);
+    color: #001a0a;
+    font-weight: 900;
     font-size: 15px;
     cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.25s;
+    box-shadow: 0 0 18px rgba(0,255,102,0.35);
+  }
+  .btn:active {
+    transform: scale(0.97);
   }
   .btn-outline {
     background: transparent;
     color: var(--neon);
     border: 2px dashed var(--neon);
+    box-shadow: none;
+  }
+  .btn-glass {
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: none;
   }
 
   /* ======== کارت ======== */
@@ -312,7 +369,8 @@
   .mini-stat .value.gold { color: #ffb300; }
   .mini-stat .value.purple { color: #c084fc; }
 
-  body.preview-mode .controls { display: none; }
+  body.preview-mode .controls,
+  body.preview-mode .app-header { display: none; }
   body.preview-mode { justify-content: center; min-height: 100vh; padding: 10px; }
   body.preview-mode #card { max-width: 95vw; }
 
@@ -339,11 +397,16 @@
 
 <button id="backBtn" onclick="togglePreview()">⬅️ بازگشت</button>
 
+<header class="app-header">
+  <div class="app-title">MYCR77 SIGNAL STUDIO</div>
+  <div class="app-subtitle">CRYPTO SIGNAL CARD GENERATOR</div>
+</header>
+
 <div class="controls">
   <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="loadLogo(event)">
   <button class="btn btn-outline" onclick="document.getElementById('logoInput').click()">📷 انتخاب عکس لوگو</button>
 
-  <label style="display:block; margin:8px 0 4px; font-size:12px; color:#aaa;">متن سیگنال:</label>
+  <label class="field-label">متن سیگنال:</label>
   <textarea id="signalInput" oninput="renderCard()">#JCTUSDT - LONG
 نقطه ورود: 0.0057
 حد ضرر: 0.0056
@@ -355,12 +418,11 @@ RSI: 19.5
 اهرم: x20</textarea>
 
   <button class="btn" onclick="renderCard()">🔄 بروزرسانی کارت</button>
-  <button class="btn" style="background:#222;color:#fff" onclick="togglePreview()">📸 پیش‌نمایش / اسکرین‌شات</button>
+  <button class="btn btn-glass" onclick="togglePreview()">📸 پیش‌نمایش / اسکرین‌شات</button>
 </div>
 
 <div id="card">
   <div class="logo-glow"></div>
-
   <div class="logo-section">
     <div class="side-text">
       <span>VIP</span>
@@ -376,15 +438,12 @@ RSI: 19.5
       <span>RATE</span>
     </div>
   </div>
-
   <div class="brand-tag">MYCR77 SIGNALS • CRYPTO ALERTS</div>
-
   <div class="symbol-box">
     <div class="line"></div>
     <div class="title" id="titleBox">#JCTUSDT - <span class="side">LONG</span></div>
     <div class="line"></div>
   </div>
-
   <div class="main-panel">
     <div class="upper-grid">
       <div class="col">
@@ -448,7 +507,6 @@ function renderCard() {
   const symbol = header.split(/[\s-]+/)[0];
   document.getElementById('titleBox').innerHTML = `${symbol} - <span class="side">${side}</span>`;
 
-  // تغییر آیکون جهت
   const dirIcon = document.getElementById('dirIcon');
   if (dirIcon) dirIcon.innerText = isSell ? '⬇️' : '⬆️';
 
