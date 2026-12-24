@@ -338,6 +338,7 @@ RSI: 19.5
   <button class="btn" onclick="renderCard()">🔄 بروزرسانی کارت</button>
   <button class="btn btn-danger" onclick="clearSignal()">🗑️ پاک کردن سیگنال</button>
   <button class="btn btn-glass" onclick="togglePreview()">📸 پیش‌نمایش / اسکرین‌شات</button>
+  <button class="btn btn-glass" onclick="forceUpdate()">🔄 بروزرسانی برنامه</button>
 </div>
 
 <div id="card">
@@ -505,6 +506,18 @@ window.onload = () => {
   if (savedLogo) document.getElementById('logoPreview').innerHTML = `<img src="${savedLogo}">`;
   renderCard();
 };
+
+function forceUpdate() {
+  if ('caches' in window) {
+    caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(regs => {
+      regs.forEach(reg => reg.unregister());
+    });
+  }
+  setTimeout(() => location.reload(true), 600);
+}
 </script>
 </body>
 </html>
